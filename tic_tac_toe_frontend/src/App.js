@@ -41,14 +41,17 @@ export function calculateWinner(squares) {
 /**
  * Square component - a single cell in the board.
  */
-function Square({ value, onClick, highlight, disabled }) {
+function Square({ value, onClick, highlight, disabled, index }) {
   return (
     <button
       className={`ttt-square ${highlight ? 'ttt-square--win' : ''}`}
       onClick={onClick}
       disabled={disabled}
-      aria-label={`Square ${value || 'empty'}`}
+      aria-label={`Cell ${index + 1}, ${value ? (value === 'X' ? 'X' : 'O') : 'empty'}`}
+      aria-pressed={Boolean(value)}
+      role="gridcell"
       data-testid="square"
+      data-value={value || ''}
     >
       {value}
     </button>
@@ -64,6 +67,7 @@ function Board({ squares, onSquareClick, winningLine, gameOver }) {
     return (
       <Square
         key={i}
+        index={i}
         value={squares[i]}
         onClick={() => onSquareClick(i)}
         highlight={isHighlighted}
@@ -73,14 +77,24 @@ function Board({ squares, onSquareClick, winningLine, gameOver }) {
   };
 
   const rows = [0, 1, 2].map((r) => (
-    <div className="ttt-row" key={`row-${r}`}>
+    <div className="ttt-row" role="row" aria-rowindex={r + 1} key={`row-${r}`}>
       {renderSquare(r * 3 + 0)}
       {renderSquare(r * 3 + 1)}
       {renderSquare(r * 3 + 2)}
     </div>
   ));
 
-  return <div className="ttt-board">{rows}</div>;
+  return (
+    <div
+      className="ttt-board"
+      role="grid"
+      aria-label="Tic Tac Toe board"
+      aria-rowcount={3}
+      aria-colcount={3}
+    >
+      {rows}
+    </div>
+  );
 }
 
 /**
@@ -124,7 +138,7 @@ function Game() {
   }
 
   return (
-    <div className="ttt-container" role="main">
+    <div className="ttt-container" role="main" aria-label="Tic Tac Toe game">
       <div className="ttt-card" key={`game-${gameId}`}>
         <div className="ttt-header">
           <h1 className="ttt-title">Tic Tac Toe</h1>
@@ -133,6 +147,8 @@ function Game() {
               result ? 'ttt-status--success' : isTie ? 'ttt-status--warning' : ''
             }`}
             data-testid="status"
+            role="status"
+            aria-live="polite"
           >
             {statusText}
           </p>

@@ -1,19 +1,98 @@
+/* Global Theme Tokens and Base Styles for Ocean Professional */
+:root {
+  /* Core palette */
+  --color-primary: #2563EB;
+  --color-primary-hover: #1e55c7;
+  --color-secondary: #F59E0B;
+  --color-secondary-hover: #d18809;
+  --color-success: #10B981;
+  --color-error: #EF4444;
+
+  /* Surfaces and text */
+  --color-bg: #f9fafb;      /* page background */
+  --color-surface: #ffffff; /* cards/surfaces */
+  --color-text: #111827;    /* high-contrast text */
+  --color-muted: #6b7280;   /* secondary text */
+
+  /* Elevation and radii */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 10px 25px rgba(17, 24, 39, 0.08);
+  --shadow-sm: 0 4px 12px rgba(17, 24, 39, 0.06);
+
+  /* Gradients */
+  --gradient: linear-gradient(135deg, rgba(59,130,246,0.10), rgba(249,250,251,1));
+
+  /* Typography scale */
+  --font-family-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-size-title: 28px;
+  --font-size-subtitle: 16px;
+  --font-size-body: 15px;
+  --font-size-small: 14px;
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 3px rgba(37,99,235,0.35);
+
+  /* Status chip */
+  --chip-bg: rgba(37, 99, 235, 0.10);
+  --chip-text: var(--color-primary);
+}
+
+/* Base reset + typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-family-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #f9fafb; /* Ocean Professional background */
-  color: #111827;      /* Ocean Professional text */
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
 }
 
+/* Code text */
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
+/* Root container ensures full viewport height */
 #root {
   min-height: 100vh;
+}
+
+/* Accessibility: visible focus ring for keyboard navigation */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 8px;
+}
+
+/* Utility: status chip base */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  font-size: var(--font-size-subtitle);
+  font-weight: 600;
+  color: var(--chip-text);
+  background: var(--chip-bg);
+  border-radius: 999px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
 }
